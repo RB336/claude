@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>היא אמרה כן | SHE SAID YES - הפקות הצעות נישואין</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT
+        ============================================ */
+        :root {
+            --bg-cream: #FDFBF7;
+            --bg-blush: #FFF9F7;
+            --text-dark: #4A4A4A;
+            --text-light: #7A7A7A;
+            --gold: #D4AF37;
+            --gold-light: #E8D48A;
+            --dusty-rose: #E6C2BF;
+            --dusty-rose-light: #F5E1DF;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(212, 175, 55, 0.3);
+
+            --font-hebrew: 'Assistant', sans-serif;
+            --font-elegant: 'Playfair Display', serif;
+
+            --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-hebrew);
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        /* ============================================
+           FLOATING PARTICLES
+        ============================================ */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float-particle 15s infinite ease-in-out;
+        }
+
+        .particle.petal {
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(ellipse, var(--dusty-rose) 0%, transparent 70%);
+            border-radius: 50% 0 50% 0;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .nav.scrolled {
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-elegant);
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .logo span {
+            font-family: var(--font-hebrew);
+            font-size: 0.9rem;
+            display: block;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7) saturate(1.1);
+            animation: slow-zoom 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes slow-zoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(253, 251, 247, 0.3) 0%,
+                rgba(253, 251, 247, 0.1) 40%,
+                rgba(230, 194, 191, 0.3) 100%
+            );
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            opacity: 0;
+            filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-family: var(--font-hebrew);
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            filter: blur(10px);
+        }
+
+        .hero h1 .elegant {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--white);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            opacity: 0;
+            filter: blur(10px);
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--gold);
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s var(--transition-smooth);
+            opacity: 0;
+            filter: blur(10px);
+        }
+
+        .hero-cta:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero-cta svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-cta:hover svg {
+            transform: translateX(-5px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 0.8rem;
+            opacity: 0;
+            animation: fade-in 1s ease 2s forwards;
+        }
+
+        .scroll-indicator .mouse {
+            width: 25px;
+            height: 40px;
+            border: 2px solid var(--white);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator .mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--white);
+            border-radius: 2px;
+            animation: scroll-mouse 2s infinite;
+        }
+
+        @keyframes scroll-mouse {
+            0%, 100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                opacity: 0.3;
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        @keyframes fade-in {
+            to {
+                opacity: 0.7;
+            }
+        }
+
+        /* ============================================
+           SECTION STYLING
+        ============================================ */
+        section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-padding {
+            padding: 8rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+        }
+
+        /* ============================================
+           EXPERIENCE / PROCESS SECTION
+        ============================================ */
+        .experience {
+            background: linear-gradient(
+                180deg,
+                var(--bg-cream) 0%,
+                var(--bg-blush) 50%,
+                var(--bg-cream) 100%
+            );
+        }
+
+        .steps-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            right: 15%;
+            left: 15%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--gold),
+                transparent
+            );
+            z-index: 0;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        .step-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .step-icon::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--dusty-rose));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .step-card:hover .step-icon::before {
+            opacity: 1;
+        }
+
+        .step-icon svg {
+            width: 50px;
+            height: 50px;
+            stroke: var(--gold);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .step-number {
+            font-family: var(--font-elegant);
+            font-size: 4rem;
+            color: var(--dusty-rose-light);
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .step-desc {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           LOCATIONS SECTION
+        ============================================ */
+        .locations {
+            background: var(--bg-cream);
+            overflow: hidden;
+        }
+
+        .locations-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .location-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            opacity: 0;
+        }
+
+        .location-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--transition-smooth);
+        }
+
+        .location-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .location-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                transparent 40%,
+                rgba(0, 0, 0, 0.7) 100%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .location-card:hover .location-overlay {
+            background: linear-gradient(
+                180deg,
+                rgba(212, 175, 55, 0.1) 0%,
+                rgba(0, 0, 0, 0.8) 100%
+            );
+        }
+
+        .location-tag {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .location-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .location-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.1s;
+        }
+
+        .location-card:hover .location-desc {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .location-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .location-card:hover .location-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ============================================
+           HORIZONTAL GALLERY
+        ============================================ */
+        .gallery {
+            background: linear-gradient(
+                180deg,
+                var(--bg-cream) 0%,
+                var(--dusty-rose-light) 50%,
+                var(--bg-cream) 100%
+            );
+            padding: 8rem 0;
+            overflow: hidden;
+        }
+
+        .gallery .section-header {
+            padding: 0 5%;
+        }
+
+        .gallery-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem 5%;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .gallery-track:active {
+            cursor: grabbing;
+        }
+
+        .gallery-item {
+            flex-shrink: 0;
+            width: 350px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            transition: transform 0.6s var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(
+                180deg,
+                transparent,
+                rgba(0, 0, 0, 0.8)
+            );
+        }
+
+        .gallery-item-names {
+            font-family: var(--font-elegant);
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-item-location {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           TESTIMONIALS
+        ============================================ */
+        .testimonials {
+            background: var(--bg-cream);
+            position: relative;
+        }
+
+        .testimonials::before {
+            content: '"';
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            font-family: var(--font-elegant);
+            font-size: 25rem;
+            color: var(--dusty-rose-light);
+            opacity: 0.3;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            position: relative;
+            opacity: 0;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            right: 60px;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--dusty-rose));
+            border-radius: 2px;
+        }
+
+        .testimonial-quote {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .testimonial-quote em {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-info span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-stars {
+            margin-right: auto;
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .testimonial-stars svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+        }
+
+        /* ============================================
+           CONTACT / FOOTER
+        ============================================ */
+        .contact {
+            background: linear-gradient(
+                180deg,
+                var(--bg-cream) 0%,
+                #1a1a1a 30%
+            );
+            padding: 10rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: var(--bg-cream);
+            clip-path: ellipse(80% 100% at 50% 0%);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            color: var(--white);
+        }
+
+        .contact-info .logo {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .contact-tagline {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-details svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--gold);
+        }
+
+        .contact-details a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .social-links svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--white);
+        }
+
+        .contact-form-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3rem;
+            opacity: 0;
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: var(--font-hebrew);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #2a2a2a;
+            color: var(--white);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            border: none;
+            border-radius: 12px;
+            color: var(--white);
+            font-family: var(--font-hebrew);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 5rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--gold);
+        }
+
+        /* ============================================
+           MOBILE RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .steps-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+
+            .locations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-cta {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .section-padding {
+                padding: 5rem 5%;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .step-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-card {
+                aspect-ratio: 4/3;
+            }
+
+            .gallery-item {
+                width: 280px;
+            }
+
+            .gallery-item img {
+                height: 350px;
+            }
+
+            .testimonial-card {
+                padding: 2.5rem;
+            }
+
+            .testimonial-quote {
+                font-size: 1.1rem;
+            }
+
+            .testimonial-author {
+                flex-wrap: wrap;
+            }
+
+            .testimonial-stars {
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content {
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .step-number {
+                font-size: 3rem;
+            }
+
+            .contact {
+                padding: 8rem 4% 3rem;
+            }
+
+            .contact-form-container {
+                padding: 2rem;
+            }
+        }
+
+        /* ============================================
+           MOBILE MENU
+        ============================================ */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: rgba(253, 251, 247, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1001;
+            padding: 6rem 2rem 2rem;
+            transition: right 0.4s var(--transition-smooth);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-nav-links a {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu .nav-cta {
+            display: inline-block;
+            margin-top: 2rem;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+        .blur-in {
+            opacity: 0;
+            filter: blur(10px);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo">
+                SHE SAID YES
+                <span>היא אמרה כן</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#experience">התהליך</a></li>
+                <li><a href="#locations">הפקות</a></li>
+                <li><a href="#gallery">סיפורים</a></li>
+                <li><a href="#testimonials">המלצות</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">בואו נדבר</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="תפריט">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose">×</button>
+        <ul class="mobile-nav-links">
+            <li><a href="#experience">התהליך</a></li>
+            <li><a href="#locations">הפקות</a></li>
+            <li><a href="#gallery">סיפורים</a></li>
+            <li><a href="#testimonials">המלצות</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">בואו נדבר</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=1920&q=80" alt="זוג בשקיעה">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-badge">✨ הפקות הצעות נישואין יוקרתיות</span>
+            <h1>
+                הרגע שתזכרו
+                <br>
+                <span class="elegant">לכל החיים</span>
+            </h1>
+            <p class="hero-subtitle">הפקות הצעת נישואין בהתאמה אישית • כל פרט מושלם • כל רגע קסום</p>
+            <a href="#contact" class="hero-cta">
+                בוא נתכנן את הרגע שלך
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>גלול למטה</span>
+        </div>
+    </section>
+
+    <!-- Experience / Process Section -->
+    <section class="experience section-padding" id="experience">
+        <div class="section-header">
+            <span class="section-tag">The Journey</span>
+            <h2 class="section-title">איך זה עובד?</h2>
+            <p class="section-subtitle">שלושה צעדים פשוטים להפקת הרגע המושלם שלכם</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-icon">
+                    <span class="step-number">01</span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <h3 class="step-title">שיחת היכרות</h3>
+                <p class="step-desc">נכיר אתכם, נשמע את הסיפור שלכם ונבין בדיוק מה תרצו. הכל מתחיל בשיחה חמה ואישית.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <span class="step-number">02</span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3 class="step-title">עיצוב הקונספט</h3>
+                <p class="step-desc">נבנה יחד את החזון המושלם - מהלוקיישן ועד לפרח האחרון. כל פרט מתוכנן בקפידה.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <span class="step-number">03</span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </div>
+                <h3 class="step-title">היום הגדול</h3>
+                <p class="step-desc">אתם רק צריכים להגיע - כל השאר עלינו. רגע קסום, מושלם, שלא תשכחו לעולם.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations section-padding" id="locations">
+        <div class="section-header">
+            <span class="section-tag">Our Venues</span>
+            <h2 class="section-title">סגנונות הפקה</h2>
+            <p class="section-subtitle">בחרו את הסביבה שמתאימה לכם - או תנו לנו להפתיע</p>
+        </div>
+        <div class="locations-grid">
+            <div class="location-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="הצעה בשקיעה" data-speed="0.1">
+                <div class="location-overlay">
+                    <span class="location-tag">Sunset Magic</span>
+                    <h3 class="location-title">הצעות בשקיעה</h3>
+                    <p class="location-desc">רגע קסום כששמיים נצבעים בזהב וורוד. רומנטיקה בשיאה מול נוף עוצר נשימה.</p>
+                    <a href="#contact" class="location-btn">
+                        גלו עוד
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="location-card">
+                <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800&q=80" alt="פיקניק בטבע" data-speed="0.15">
+                <div class="location-overlay">
+                    <span class="location-tag">Nature Escape</span>
+                    <h3 class="location-title">פיקניק בטבע</h3>
+                    <p class="location-desc">הצעה רומנטית בלב הטבע - עם שמפניה, פרחים ואווירה בלתי נשכחת.</p>
+                    <a href="#contact" class="location-btn">
+                        גלו עוד
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="location-card">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80" alt="רומנטיקה אורבנית" data-speed="0.12">
+                <div class="location-overlay">
+                    <span class="location-tag">Urban Romance</span>
+                    <h3 class="location-title">רומנטיקה אורבנית</h3>
+                    <p class="location-desc">גג יוקרתי עם נוף לעיר, אורות נוצצים והצעה שתיחרט בזיכרון לנצח.</p>
+                    <a href="#contact" class="location-btn">
+                        גלו עוד
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <span class="section-tag">Real Stories</span>
+            <h2 class="section-title">הסיפורים שלהם</h2>
+            <p class="section-subtitle">זוגות שבחרו בנו ליצור את הרגע המושלם שלהם</p>
+        </div>
+        <div class="gallery-wrapper">
+            <div class="gallery-track" id="galleryTrack">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt="דניאל ומיכל">
+                    <div class="gallery-item-overlay">
+                        <p class="gallery-item-names">Daniel & Michal</p>
+                        <span class="gallery-item-location">יפו, שקיעה על הים</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="יונתן ונועה">
+                    <div class="gallery-item-overlay">
+                        <p class="gallery-item-names">Yonatan & Noa</p>
+                        <span class="gallery-item-location">ירושלים, גג במלון</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="אור ושיר">
+                    <div class="gallery-item-overlay">
+                        <p class="gallery-item-names">Or & Shir</p>
+                        <span class="gallery-item-location">הכרם, פיקניק רומנטי</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="איתי ורוני">
+                    <div class="gallery-item-overlay">
+                        <p class="gallery-item-names">Itay & Roni</p>
+                        <span class="gallery-item-location">תל אביב, חוף הים</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=80" alt="עמית ומאיה">
+                    <div class="gallery-item-overlay">
+                        <p class="gallery-item-names">Amit & Maya</p>
+                        <span class="gallery-item-location">צפון, כרמים</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?w=600&q=80" alt="גיל וליאור">
+                    <div class="gallery-item-overlay">
+                        <p class="gallery-item-names">Gil & Lior</p>
+                        <span class="gallery-item-location">אילת, מדבר</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section-padding" id="testimonials">
+        <div class="section-header">
+            <span class="section-tag">Love Letters</span>
+            <h2 class="section-title">מה הם אומרים עלינו</h2>
+            <p class="section-subtitle">מילים מהלב של זוגות שהתחילו איתנו את הדרך</p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <p class="testimonial-quote">
+                    "היא <em>בכתה מרוב התרגשות</em> ברגע שראתה את העיצוב. הכל היה מושלם - מעבר לכל מה שדמיינתי. הצוות של 'היא אמרה כן' הפך את החלום שלי למציאות. לא יכולתי לבקש יותר מזה."
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80" alt="דניאל" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>דניאל כהן</h4>
+                        <span>הצעה בשקיעה, יפו</span>
+                    </div>
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">
+                    "הייתי כל כך לחוץ מהתכנון, אבל הם <em>לקחו את הכל על עצמם</em>. כל מה שהייתי צריך לעשות זה להגיע ולשאול את השאלה. היא אמרה כן, ואני אסיר תודה לצוות המדהים הזה."
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80" alt="יונתן" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>יונתן לוי</h4>
+                        <span>הצעה על גג במלון, ירושלים</span>
+                    </div>
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <a href="#" class="logo">SHE SAID YES</a>
+                <p class="contact-tagline">
+                    אנחנו כאן כדי להפוך את הרגע הכי חשוב בחיים שלכם לזיכרון בלתי נשכח.
+                    כל הצעה היא יצירת אמנות ייחודית.
+                </p>
+                <ul class="contact-details">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <a href="tel:+972501234567">050-123-4567</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <a href="mailto:hello@shesaidyes.co.il">hello@shesaidyes.co.il</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>תל אביב, ישראל</span>
+                    </li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form-container">
+                <form class="contact-form" id="contactForm">
+                    <h3>בואו נדבר</h3>
+                    <p>השאירו פרטים ונחזור אליכם תוך 24 שעות</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">שם מלא</label>
+                            <input type="text" id="name" name="name" placeholder="השם שלך" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">טלפון</label>
+                            <input type="tel" id="phone" name="phone" placeholder="050-000-0000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">אימייל</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="style">סגנון הפקה מועדף</label>
+                        <select id="style" name="style">
+                            <option value="">בחרו סגנון...</option>
+                            <option value="sunset">הצעה בשקיעה</option>
+                            <option value="nature">פיקניק בטבע</option>
+                            <option value="urban">רומנטיקה אורבנית</option>
+                            <option value="custom">משהו אחר / הפתעה</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">ספרו לנו על עצמכם</label>
+                        <textarea id="message" name="message" placeholder="מה הסיפור שלכם? יש משהו מיוחד שחשוב לכם?"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">שלחו הודעה ✨</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 SHE SAID YES. כל הזכויות שמורות.</p>
+            <div>
+                <a href="#">מדיניות פרטיות</a> | <a href="#">תנאי שימוש</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // GSAP ANIMATIONS
+        // ============================================
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        const heroTimeline = gsap.timeline({ defaults: { duration: 1.2, ease: "power3.out" } });
+
+        heroTimeline
+            .to(".hero-badge", {
+                opacity: 1,
+                filter: "blur(0px)",
+                delay: 0.3
+            })
+            .to(".hero h1", {
+                opacity: 1,
+                filter: "blur(0px)"
+            }, "-=0.8")
+            .to(".hero-subtitle", {
+                opacity: 1,
+                filter: "blur(0px)"
+            }, "-=0.8")
+            .to(".hero-cta", {
+                opacity: 1,
+                filter: "blur(0px)"
+            }, "-=0.6");
+
+        // Section Headers Animation
+        gsap.utils.toArray(".section-header").forEach(header => {
+            const tag = header.querySelector(".section-tag");
+            const title = header.querySelector(".section-title");
+            const subtitle = header.querySelector(".section-subtitle");
+
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: header,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            })
+            .to(tag, {
+                opacity: 1,
+                filter: "blur(0px)",
+                duration: 0.8
+            })
+            .to(title, {
+                opacity: 1,
+                filter: "blur(0px)",
+                duration: 0.8
+            }, "-=0.5")
+            .to(subtitle, {
+                opacity: 1,
+                filter: "blur(0px)",
+                duration: 0.8
+            }, "-=0.5");
+        });
+
+        // Step Cards Animation
+        gsap.utils.toArray(".step-card").forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 0.8,
+                delay: i * 0.2,
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Location Cards Animation with Parallax
+        gsap.utils.toArray(".location-card").forEach((card, i) => {
+            const img = card.querySelector("img");
+            const speed = parseFloat(img.dataset.speed) || 0.1;
+
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 0.8,
+                delay: i * 0.15,
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+
+            // Parallax effect
+            gsap.to(img, {
+                yPercent: -15 * speed * 100,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        });
+
+        // Gallery Items Animation
+        gsap.utils.toArray(".gallery-item").forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                x: 0,
+                filter: "blur(0px)",
+                duration: 0.8,
+                delay: i * 0.1,
+                scrollTrigger: {
+                    trigger: ".gallery-wrapper",
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Testimonial Cards Animation
+        gsap.utils.toArray(".testimonial-card").forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 1,
+                delay: i * 0.2,
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Contact Form Animation
+        gsap.to(".contact-form-container", {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 1,
+            scrollTrigger: {
+                trigger: ".contact-form-container",
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        // ============================================
+        // FLOATING PARTICLES
+        // ============================================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = i % 3 === 0 ? 'particle petal' : 'particle';
+
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (15 + Math.random() * 20) + 's';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.opacity = 0.3 + Math.random() * 0.4;
+
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ============================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================
+        // MOBILE MENU
+        // ============================================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileOverlay.addEventListener('click', toggleMobileMenu);
+        mobileMenuClose.addEventListener('click', toggleMobileMenu);
+
+        // Close menu on link click
+        document.querySelectorAll('.mobile-nav-links a, .mobile-menu .nav-cta').forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+
+        // ============================================
+        // HORIZONTAL GALLERY DRAG
+        // ============================================
+        const galleryTrack = document.getElementById('galleryTrack');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        galleryTrack.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - galleryTrack.offsetLeft;
+            scrollLeft = galleryTrack.scrollLeft;
+        });
+
+        galleryTrack.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+
+        galleryTrack.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+
+        galleryTrack.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - galleryTrack.offsetLeft;
+            const walk = (x - startX) * 2;
+            galleryTrack.scrollLeft = scrollLeft - walk;
+        });
+
+        // Touch support for gallery
+        galleryTrack.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].pageX - galleryTrack.offsetLeft;
+            scrollLeft = galleryTrack.scrollLeft;
+        });
+
+        galleryTrack.addEventListener('touchmove', (e) => {
+            const x = e.touches[0].pageX - galleryTrack.offsetLeft;
+            const walk = (x - startX) * 2;
+            galleryTrack.scrollLeft = scrollLeft - walk;
+        });
+
+        // ============================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // FORM SUBMISSION
+        // ============================================
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Animate button
+            const btn = this.querySelector('.submit-btn');
+            btn.innerHTML = 'נשלח בהצלחה! 💍';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50, #8BC34A)';
+
+            setTimeout(() => {
+                btn.innerHTML = 'שלחו הודעה ✨';
+                btn.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+
+        // ============================================
+        // INITIAL STATES FOR ANIMATIONS
+        // ============================================
+        gsap.set(".step-card", { opacity: 0, y: 50, filter: "blur(10px)" });
+        gsap.set(".location-card", { opacity: 0, y: 30, filter: "blur(10px)" });
+        gsap.set(".gallery-item", { opacity: 0, x: 50, filter: "blur(10px)" });
+        gsap.set(".testimonial-card", { opacity: 0, y: 30, filter: "blur(10px)" });
+        gsap.set(".contact-form-container", { opacity: 0, y: 30, filter: "blur(10px)" });
+        gsap.set(".section-tag, .section-title, .section-subtitle", { opacity: 0, filter: "blur(10px)" });
+    </script>
+</body>
+</html>
